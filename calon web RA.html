@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Penyuluhan Pertanian Kebumen</title>
+<style>
+  :root {
+    --primary: #2e7d32;
+    --secondary: #388e3c;
+    --light: #f8f9fa;
+    --dark: #333;
+  }
+  body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--light); color: var(--dark); }
+  header { background: linear-gradient(135deg,var(--primary),var(--secondary)); color: white; padding: 20px; text-align: center; }
+  header h1 { margin:0;font-size:2rem; }
+  nav { background: var(--secondary); display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; position: sticky; top: 0; z-index: 1000; }
+  nav .logo { color:white; font-weight:bold; text-decoration:none; }
+  nav .menu { display:flex; gap:20px; }
+  nav .menu a { color:white; text-decoration:none; font-weight:bold; cursor:pointer; }
+  nav .menu a:hover { text-decoration:underline; }
+  .burger { display:none; flex-direction:column; cursor:pointer; }
+  .burger span { height:3px; width:25px; background:white; margin:4px 0; border-radius:2px; }
+  main { max-width:1200px; margin:20px auto; padding:0 15px; display:grid; grid-template-columns:1fr; gap:20px; }
+  #mainContent { display:grid; grid-template-columns:2fr 1fr; gap:20px; }
+  .card { background:white; padding:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1); margin-bottom:20px; }
+  h2 { color: var(--primary); margin-top:0; }
+  h3 { color: var(--secondary); margin-top:0; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th,td { border:1px solid #ddd; padding:10px; text-align:left; }
+  th { background:var(--primary); color:white; }
+  tr:nth-child(even){background:#f4f4f4;}
+  footer { background:var(--primary); color:white; text-align:center; padding:15px; margin-top:10px; }
+  /* Sidebar BPP */
+  #sidebarBPP { position:fixed; top:0; left:-300px; width:280px; height:100%; background:white; box-shadow:2px 0 5px rgba(0,0,0,0.2); padding:20px; transition:left 0.3s ease; z-index:2000; overflow-y:auto; }
+  #sidebarBPP.active { left:0; }
+  #sidebarBPP h2 { margin-top:0;color:var(--primary); }
+  #sidebarBPP ul { list-style:none;padding:0;margin:0; }
+  #sidebarBPP ul li { margin:8px 0; }
+  #sidebarBPP ul li a { color:var(--dark); text-decoration:none; display:block; padding:6px 4px; border-radius:6px; }
+  #sidebarBPP ul li a:hover { background:#f1f5f3; color:var(--primary); }
+  #closeSidebar { background:var(--primary); color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer; margin-bottom:12px; }
+  .btn-back { background:var(--primary); color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; margin-bottom:10px; }
+  @media(max-width:768px){
+    nav .menu{display:none;flex-direction:column; background:var(--secondary); position:absolute; top:50px; right:0;width:220px;padding:10px;border-bottom-left-radius:10px;}
+    nav .menu.active{display:flex;}
+    .burger{display:flex;}
+    #mainContent{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Penyuluhan Pertanian Kebumen</h1>
+  <p>Informasi, Kegiatan, dan Layanan untuk Petani</p>
+</header>
+
+<nav>
+  <a href="#" class="logo">🌱 Kebumen</a>
+  <div class="menu" id="menu">
+    <a href="#">Beranda</a>
+    <a href="#informasi">Informasi</a>
+    <a href="#kegiatan">Kegiatan</a>
+    <a id="openBPP">BPP</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- Sidebar BPP -->
+<div id="sidebarBPP" aria-hidden="true">
+  <button id="closeSidebar">Kembali</button>
+  <h2>Daftar BPP Kecamatan</h2>
+  <div id="bppLoading">Memuat daftar BPP...</div>
+  <ul id="bppList" style="display:none;"></ul>
+</div>
+
+<main>
+<div id="mainContent">
+  <div>
+    <section id="informasi" class="card">
+      <h2>Informasi Terkini</h2>
+      <p>Website ini menyajikan informasi penyuluhan pertanian, jadwal kegiatan, layanan, dan berita terbaru bagi petani serta masyarakat umum di Kabupaten Kebumen.</p>
+    </section>
+    <section id="kegiatan" class="card">
+      <h2>Jadwal Kegiatan</h2>
+      <table id="tabelKegiatan">
+        <thead><tr><th>Tanggal</th><th>Nama Kegiatan</th><th>Lokasi</th><th>PIC</th></tr></thead>
+        <tbody><tr><td colspan="4">Memuat data...</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+  <aside>
+    <div class="card">
+      <h2>Deadline</h2>
+      <ul>
+        <li>📌 Laporan Mingguan — 25 Agustus</li>
+        <li>📌 Pendaftaran Pelatihan — 30 Agustus</li>
+      </ul>
+    </div>
+    <div class="card" id="kontak">
+      <h2>Kontak</h2>
+      <p>☎️ 0287-xxxxxxx</p>
+      <p>📧 penyuluhan@kebumen.go.id</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Detail BPP -->
+<div id="bppDetail" style="display:none;">
+  <div class="card">
+    <button class="btn-back" id="backHome">← Kembali ke Beranda</button>
+    <h2 id="bppTitle">Detail BPP</h2>
+    <section class="card" style="margin-top:1rem;">
+      <h3>Profil BPP</h3>
+      <p><strong>Alamat:</strong> <span id="bppAlamat">-</span></p>
+      <p><strong>Kontak:</strong> <span id="bppKontak">-</span></p>
+      <p><strong>Koordinator/Penyuluh:</strong> <span id="bppKoordinator">-</span></p>
+    </section>
+    <section class="card">
+      <h3>Daftar Penyuluh</h3>
+      <ul id="bppPenyuluh"><li>Tidak ada data</li></ul>
+    </section>
+    <section class="card">
+      <h3>Kegiatan Lokal</h3>
+      <table id="bppKegiatan">
+        <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Lokasi</th></tr></thead>
+        <tbody><tr><td colspan="3">Belum ada kegiatan</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>&copy; 2025 Penyuluhan Pertanian Kabupaten Kebumen</footer>
+
+<script>
+/* MENU BURGER */
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click",()=>menu.classList.toggle("active"));
+
+/* SIDEBAR BPP */
+const openBPP = document.getElementById("openBPP");
+const sidebarBPP = document.getElementById("sidebarBPP");
+const closeSidebar = document.getElementById("closeSidebar");
+const bppList = document.getElementById("bppList");
+const bppLoading = document.getElementById("bppLoading");
+openBPP.addEventListener("click",(e)=>{e.preventDefault(); sidebarBPP.classList.add("active"); sidebarBPP.setAttribute("aria-hidden","false");});
+closeSidebar.addEventListener("click",()=>{sidebarBPP.classList.remove("active"); sidebarBPP.setAttribute("aria-hidden","true");});
+document.addEventListener("click",(e)=>{if(sidebarBPP.classList.contains("active")){const inside=sidebarBPP.contains(e.target)||e.target.id==="openBPP"; if(!inside){sidebarBPP.classList.remove("active"); sidebarBPP.setAttribute("aria-hidden","true");}}});
+
+/* STATE DATA */
+let mapBPP=new Map();
+let kegiatanBPPByKec=new Map();
+
+/* UTIL CSV */
+function parseCSV(text){const rows=[];let row=[],cell='',inQuotes=false;for(let i=0;i<text.length;i++){const c=text[i],next=text[i+1];if(c=='"'&&inQuotes&&next=='"'){cell+='"';i++;continue;}if(c=='"'){inQuotes=!inQuotes;continue;}if(c==','&&!inQuotes){row.push(cell.trim());cell='';continue;}if((c=='\n'||c=='\r')&&!inQuotes){if(cell.length||row.length){row.push(cell.trim());rows.push(row);row=[];cell='';}continue;}cell+=c;}if(cell.length||row.length){row.push(cell.trim());rows.push(row);}return rows.filter(r=>r.length&&r.some(v=>v!==''));}
+const norm=s=>s?.toString().trim().toLowerCase();
+
+/* GOOGLE SHEET URL */
+const sheetBPP = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5P5EZiJ-Tf5s7JBdB0CYa8ePFxulIpotLUAEhaNu_lGnNA3gEWSr3gX2CtZRb06UfMj6xGoEJvAdj/pub?gid=0&single=true&output=csv"; // Kecamatan, Nama BPP, Alamat BPP, Penyuluh(comma), Kontak
+const sheetKegiatanGlobal = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsgwT1onOIOv25m39d5nzNYB2za-PTCmYJO_4QmpH9WyfCXJ5qikg7MkGW1ci1wQ_y7ZDCEZqMUBXA/pub?gid=0&single=true&output=csv"; // Tanggal, Nama Kegiatan, Lokasi, PIC
+const sheetKegiatanBPP = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5P5EZiJ-Tf5s7JBdB0CYa8ePFxulIpotLUAEhaNu_lGnNA3gEWSr3gX2CtZRb06UfMj6xGoEJvAdj/pub?gid=834691449&single=true&output=csv"; // contoh: publikasi sheet kamu (gid yg kamu sebut)
+
+/* LOAD BPP */
+function loadBPPList(){
+  if(!sheetBPP||sheetBPP.startsWith("PASTE_")){bppLoading.textContent="URL Sheet BPP belum diisi.";return;}
+  fetch(sheetBPP).then(res=>res.text()).then(text=>{
+    const rows=parseCSV(text);
+    const header=rows[0].map(norm);
+    const idxKec=header.indexOf('kecamatan'); const idxNama=header.indexOf('nama bpp'); const idxAlamat=header.indexOf('alamat bpp'); const idxPenyuluh=header.indexOf('penyuluh'); const idxKontak=header.indexOf('kontak');
+    if(idxKec==-1)throw new Error("Header 'Kecamatan' tidak ditemukan.");
+    const items=[]; mapBPP.clear();
+    for(let i=1;i<rows.length;i++){
+      const r=rows[i]; const kec=(r[idxKec]||'').trim(); if(!kec)continue;
+      const namaBPP=idxNama!=-1?(r[idxNama]||`BPP ${kec}`):`BPP ${kec}`;
+      const alamat=idxAlamat!=-1?r[idxAlamat]||'-':'-';
+      const kontak=idxKontak!=-1?r[idxKontak]||'-':'-';
+      const peny=idxPenyuluh!=-1?r[idxPenyuluh]||'':'';
+      const penyArr=peny?peny.split(',').map(s=>s.trim()).filter(Boolean):[];
+      const key=norm(kec);
+      mapBPP.set(key,{kecamatan:kec,namaBPP,alamat,kontak,penyuluh:penyArr});
+      items.push(kec);
+    }
+    items.sort((a,b)=>a.localeCompare(b,'id'));
+    bppList.innerHTML=items.map(k=>`<li><a href="#" data-kec="${norm(k)}">${k}</a></li>`).join('');
+    bppLoading.style.display="none"; bppList.style.display="block";
+  }).catch(err=>{console.error(err); bppLoading.textContent="Gagal memuat daftar BPP."});
+}
+
+/* LOAD KEGIATAN GLOBAL */
+function loadKegiatanGlobal(){
+  const tbody=document.querySelector("#tabelKegiatan tbody");
+  if(!sheetKegiatanGlobal||sheetKegiatanGlobal.startsWith("PASTE_")){tbody.innerHTML="<tr><td colspan='4'>URL Sheet Kegiatan Umum belum diisi</td></tr>";return;}
+  fetch(sheetKegiatanGlobal).then(res=>res.text()).then(text=>{
+    const rows=parseCSV(text); const header=rows[0].map(norm);
+    const iTgl=header.indexOf('tanggal'), iNama=header.indexOf('nama kegiatan'), iLok=header.indexOf('lokasi'), iPic=header.indexOf('pic');
+    let html="";
+    for(let i=1;i<rows.length;i++){const r=rows[i]; if(!r.length) continue; const tgl=iTgl!=-1?r[iTgl]||'':''; const nama=iNama!=-1?r[iNama]||'':''; const lok=iLok!=-1?r[iLok]||'':''; const pic=iPic!=-1?r[iPic]||'':''; if(tgl||nama||lok||pic){html+=`<tr><td>${tgl}</td><td>${nama}</td><td>${lok}</td><td>${pic}</td></tr>`;}}
+    tbody.innerHTML=html||"<tr><td colspan='4'>Belum ada data</td></tr>";
+  }).catch(err=>{console.error(err); tbody.innerHTML="<tr><td colspan='4'>Gagal memuat data</td></tr>";});
+}
+
+/* LOAD KEGIATAN PER BPP */
+function loadKegiatanBPP(){
+  kegiatanBPPByKec.clear();
+  if(!sheetKegiatanBPP||sheetKegiatanBPP.startsWith("PASTE_")) return;
+  fetch(sheetKegiatanBPP).then(res=>res.text()).then(text=>{
+    const rows=parseCSV(text); const header=rows[0].map(norm);
+    const iKec=header.indexOf('kecamatan'), iTgl=header.indexOf('tanggal'), iKeg=header.indexOf('kegiatan'), iLok=header.indexOf('lokasi');
+    if(iKec==-1) return;
+    for(let i=1;i<rows.length;i++){const r=rows[i]; const kec=r[iKec]||''; if(!kec) continue; const key=norm(kec); const item={tanggal:iTgl!=-1?r[iTgl]||'':'', kegiatan:iKeg!=-1?r[iKeg]||'':'', lokasi:iLok!=-1?r[iLok]||'':''}; if(!kegiatanBPPByKec.has(key)) kegiatanBPPByKec.set(key,[]); kegiatanBPPByKec.get(key).push(item);}
+  }).catch(err=>{console.warn("Kegiatan BPP gagal dimuat:",err);});
+}
+
+/* DETAIL BPP */
+const mainContent=document.getElementById("mainContent");
+const bppDetail=document.getElementById("bppDetail");
+const bppTitle=document.getElementById("bppTitle");
+const bppAlamat=document.getElementById("bppAlamat");
+const bppKontak=document.getElementById("bppKontak");
+const bppKoordinator=document.getElementById("bppKoordinator");
+const bppPenyuluh=document.getElementById("bppPenyuluh");
+const bppKegiatanBody=document.querySelector("#bppKegiatan tbody");
+
+bppList.addEventListener("click",(e)=>{
+  const link=e.target.closest("a[data-kec]"); if(!link) return; e.preventDefault();
+  const key=link.getAttribute("data-kec");
+  const data=mapBPP.get(key);
+  bppTitle.textContent=data?.namaBPP||`BPP ${key}`;
+  bppAlamat.textContent=data?.alamat||"-";
+  bppKontak.textContent=data?.kontak||"-";
+  bppKoordinator.textContent=(data?.penyuluh?.length)?data.penyuluh[0]:"-";
+  bppPenyuluh.innerHTML="";
+  if(data?.penyuluh?.length){data.penyuluh.forEach(n=>{const li=document.createElement("li");li.textContent=n;bppPenyuluh.appendChild(li);});} else {bppPenyuluh.innerHTML="<li>Tidak ada data</li>";}
+  bppKegiatanBody.innerHTML="";
+  const listKeg=kegiatanBPPByKec.get(key)||[];
+  if(listKeg.length){listKeg.forEach(k=>{const tr=document.createElement("tr"); tr.innerHTML=`<td>${k.tanggal}</td><td>${k.kegiatan}</td><td>${k.lokasi}</td>`; bppKegiatanBody.appendChild(tr);});}
+  else {bppKegiatanBody.innerHTML="<tr><td colspan='3'>Belum ada kegiatan</td></tr>";}
+  mainContent.style.display="none"; bppDetail.style.display="block"; sidebarBPP.classList.remove("active"); sidebarBPP.setAttribute("aria-hidden","true");
+});
+
+document.getElementById("backHome").addEventListener("click",()=>{
+  mainContent.style.display="grid"; bppDetail.style.display="none";
+});
+
+/* INIT */
+loadBPPList(); loadKegiatanGlobal(); loadKegiatanBPP();
+</script>
+</body>
+</html>
